@@ -11,7 +11,7 @@ Example display:
 
 This script requires [uv](https://docs.astral.sh/uv/getting-started/installation/) and the Discord desktop app.
 
-1. Create an application named `Slay the Spire 2` in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its Application ID.
+1. Create an application named `Slay the Spire 2` in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its Application ID. Optionally, add the [app icon](/assets/appicon.webp).
 2. Clone this repo, then run this from its folder:
 
    ```
