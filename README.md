@@ -24,7 +24,7 @@ To preview the output without Discord, run `uv run spire_presence.py --check`.
 
 ## Character images (optional)
 
-The character images are already included in the `assets/character_sprites` directory. Upload them under **Rich Presence → Art Assets** in your Discord application, named `ironclad`, `silent`, `defect`, `regent`, `necrobinder` and `fool`. Then set `USE_CHARACTER_IMAGES = True` in `spire_presence.py`.
+The character images are already included in the `assets/character_sprites` directory. Upload them under **Rich Presence → Art Assets** in your Discord application, named `ironclad`, `silent`, `defect`, `regent`, `necrobinder` and `fool`. Then run `uv run spire_presence.py --use_character_images`.
 
 ## Limitations
 

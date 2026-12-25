@@ -3,6 +3,7 @@
     setup:   pip install pypresence psutil
     preview: python spire_presence.py --check     (prints your run, doesn't need Discord)
     run:     python spire_presence.py             (asks for your Application ID once)
+    images:  python spire_presence.py --use_character_images     (shows character art, see README)
 
 The script only ever reads the game's save file. The game saves when you enter a
 room and again when you finish a fight, so HP updates at those points, not mid-fight.
@@ -21,10 +22,10 @@ from pypresence.exceptions import InvalidID
 
 # script settings
 
-# set to True when character images uploaded as rich presence assets in application
+# pass --use_character_images when character images uploaded as rich presence assets in application
 # it must be these exact names: ironclad, silent, regent, necrobinder, defect, fool
 # since this is how it is mapped to the players.character_id field in the save JSON
-USE_CHARACTER_IMAGES = False
+USE_CHARACTER_IMAGES = "--use_character_images" in sys.argv
 POLL_SECONDS = 5       # how often to look at the save file
 RESEND_SECONDS = 60    # resend now and then in case discord restarts
 
@@ -157,8 +158,8 @@ def get_app_id():
     if sys.stdin is None:
         sys.exit("""Run this once from a terminal first, to enter your Application ID: 
         Visit https://discord.com/developers/applications/ and create a New Application
-        to set up. Make sure to add art assets for each character and to set 
-        USE_CHARACTER_IMAGES=True after.""")
+        to set up. To show character images, add art assets for each 
+        character and pass --use_character_images.""")
     app_id = input("Paste your Discord Application ID: ").strip()
     if not re.fullmatch(r"\d{17,20}", app_id):
         sys.exit("That doesn't look right. It should be a 17 to 20 digit number.")
